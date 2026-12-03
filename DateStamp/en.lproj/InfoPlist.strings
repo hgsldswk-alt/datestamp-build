@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Photo Date Stamp";
+"NSPhotoLibraryUsageDescription" = "Allow access to read the capture date of selected photos.";
+"NSPhotoLibraryAddUsageDescription" = "Allow saving dated copies to Photos.";

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "照片加日期";
+"NSPhotoLibraryUsageDescription" = "讀取所選相片的拍攝時間。";
+"NSPhotoLibraryAddUsageDescription" = "將加好日期的副本儲存到相簿。";

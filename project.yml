@@ -1,0 +1,68 @@
+name: DateStamp
+options:
+  deploymentTarget:
+    iOS: '17.0'
+  developmentLanguage: en
+  knownRegions: [en, zh-Hans, zh-Hant, ja]
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    TARGETED_DEVICE_FAMILY: '1'
+targets:
+  DateStamp:
+    type: application
+    platform: iOS
+    sources:
+      - DateStamp
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hgsldswk.datestamp
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: DateStamp AppStore
+    info:
+      path: DateStamp/Info.plist
+      properties:
+        CFBundleDisplayName: Photo Date Stamp
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSPhotoLibraryUsageDescription: Allow access to read the capture date of selected photos.
+        NSPhotoLibraryAddUsageDescription: Allow saving dated copies to Photos.
+        UIAppFonts: [DSEG7Classic-Regular.ttf]
+        ITSAppUsesNonExemptEncryption: false
+  DateStampTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [DateStampTests]
+    dependencies:
+      - target: DateStamp
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  DateStampUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [DateStampUITests]
+    dependencies:
+      - target: DateStamp
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: DateStamp
+schemes:
+  DateStamp:
+    build:
+      targets:
+        DateStamp: all
+    test:
+      targets:
+        - DateStampTests
+        - DateStampUITests
+      gatherCoverageData: true

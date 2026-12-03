@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "写真日付スタンプ";
+"NSPhotoLibraryUsageDescription" = "選んだ写真の撮影日時を読み取ります。";
+"NSPhotoLibraryAddUsageDescription" = "日付を入れたコピーを写真に保存します。";
